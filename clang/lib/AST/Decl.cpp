@@ -2175,7 +2175,8 @@ VarDecl::TLSKind VarDecl::getTLSKind() const {
   case TSCS__Thread_local:
     return TLS_Static;
   case TSCS_thread_local:
-    return TLS_Dynamic;
+    return getASTContext().getTargetInfo().hasTLSDynamicSupport() ? TLS_Dynamic
+                                                                  : TLS_Static;
   }
   llvm_unreachable("Unknown thread storage class specifier!");
 }

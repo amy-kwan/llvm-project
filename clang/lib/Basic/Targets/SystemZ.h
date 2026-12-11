@@ -56,7 +56,10 @@ public:
       if (Triple.isArch64Bit()) {
         AddrSpaceMap = &ZOSAddressMap;
       }
-      TLSSupported = false;
+      // Only 64-bit TLS is supported. There is no support for dynamic
+      // initialization or destruction of thread-local variables.
+      TLSSupported = Triple.isArch64Bit();
+      TLSHasDynamicSupport = false;
       HasBuiltinZOSVaList = true;
 
       // All vector types are default aligned on an 8-byte boundary, even if the

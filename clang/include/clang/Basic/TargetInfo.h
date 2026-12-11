@@ -234,6 +234,7 @@ protected:
   bool HasMustTail;
   bool BigEndian;
   bool TLSSupported;
+  bool TLSHasDynamicSupport;
   bool VLASupported;
   bool NoAsmVariants;  // True if {|} are normal characters.
   bool HasFastHalfType;    // True if the backend has native half float support,
@@ -1685,6 +1686,11 @@ public:
   bool isTLSSupported() const {
     return TLSSupported;
   }
+
+  /// Whether the target supports C++11 `thread_local` variables that need
+  /// dynamic initialization or destruction. If not, `thread_local` behaves
+  /// like `__thread`.
+  bool hasTLSDynamicSupport() const { return TLSHasDynamicSupport; }
 
   /// Return the maximum alignment (in bits) of a TLS variable
   ///

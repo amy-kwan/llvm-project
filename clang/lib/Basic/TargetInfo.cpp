@@ -68,6 +68,7 @@ TargetInfo::TargetInfo(const llvm::Triple &T) : Triple(T) {
   HasMustTail = true;
   BigEndian = !T.isLittleEndian();
   TLSSupported = true;
+  TLSHasDynamicSupport = true;
   VLASupported = true;
   NoAsmVariants = false;
   HasFastHalfType = false;

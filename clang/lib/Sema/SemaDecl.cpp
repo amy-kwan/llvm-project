@@ -15262,7 +15262,8 @@ void Sema::CheckCompleteVariableDeclaration(VarDecl *var) {
       //   The type of an object with thread storage duration shall not
       //   have a non-trivial destructor.
       Diag(var->getLocation(), diag::err_thread_nontrivial_dtor);
-      if (getLangOpts().CPlusPlus11)
+      if (getLangOpts().CPlusPlus11 &&
+          Context.getTargetInfo().hasTLSDynamicSupport())
         Diag(var->getLocation(), diag::note_use_thread_local);
     } else if (getLangOpts().CPlusPlus && var->hasInit()) {
       if (!checkConstInit()) {
@@ -15272,7 +15273,8 @@ void Sema::CheckCompleteVariableDeclaration(VarDecl *var) {
         // FIXME: Need strict checking here.
         Diag(CacheCulprit->getExprLoc(), diag::err_thread_dynamic_init)
           << CacheCulprit->getSourceRange();
-        if (getLangOpts().CPlusPlus11)
+        if (getLangOpts().CPlusPlus11 &&
+            Context.getTargetInfo().hasTLSDynamicSupport())
           Diag(var->getLocation(), diag::note_use_thread_local);
       }
     }
