@@ -506,7 +506,7 @@ void testStaticMaterializeTemporaryExpr() {
   static const Trivial &directRef = Trivial(42);
   clang_analyzer_eval(directRef.value == 42); // expected-warning{{TRUE}}
 
-#if __has_feature(cxx_thread_local)
+#if __has_feature(cxx_thread_local) && !defined(__MVS__)
   thread_local static const Trivial &threadRef = getTrivial();
   clang_analyzer_eval(threadRef.value == 42); // expected-warning{{TRUE}}
 

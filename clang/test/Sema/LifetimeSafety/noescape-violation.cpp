@@ -133,7 +133,6 @@ void escape_through_static_local(int *data [[clang::noescape]]) { // expected-wa
   static_local = data;
 }
 
-#ifndef __MVS__
 thread_local int *thread_local_storage; // expected-note {{escapes to this global storage}}
 
 void escape_through_thread_local(int *data [[clang::noescape]]) { // expected-warning {{parameter is marked [[clang::noescape]] but escapes}}
@@ -142,9 +141,6 @@ void escape_through_thread_local(int *data [[clang::noescape]]) { // expected-wa
   // undesired behavior in most cases.
   thread_local_storage = data;
 }
-#else
-_Static_assert(!__has_feature(tls), "z/OS has tls now.  Re-enable the thread_local tests.");
-#endif
 
 struct ObjConsumer {
   void escape_through_member(const MyObj& in [[clang::noescape]]) { // expected-warning {{parameter is marked [[clang::noescape]] but escapes}}

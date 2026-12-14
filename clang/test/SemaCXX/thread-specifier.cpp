@@ -1,4 +1,3 @@
-// XFAIL: target={{.*}}-zos{{.*}}
 // RUN: %clang_cc1 -fsyntax-only -std=c++23 -verify %s
 
 namespace GH140509 {
@@ -9,8 +8,10 @@ void not_instantiated() {
 
 template <typename T>
 void instantiated() {
-  static __thread T my_wrapper = T{}; // expected-error {{initializer for thread-local variable must be a constant expression}} \
-                                         expected-note {{use 'thread_local' to allow this}}
+  static __thread T my_wrapper = T{}; // expected-error {{initializer for thread-local variable must be a constant expression}}
+#ifndef __MVS__
+  // expected-note@-2 {{use 'thread_local' to allow this}}
+#endif
 }
 
 template <typename T>

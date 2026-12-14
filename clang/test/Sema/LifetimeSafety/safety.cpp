@@ -2382,7 +2382,7 @@ std::string_view static_extension() {
   return r;
 }
 
-#if __has_feature(cxx_thread_local)
+#if __has_feature(cxx_thread_local) && !defined(__MVS__)
 thread_local const std::string &tl = make();
 std::string_view thread_local_extension() { return tl; }
 #endif

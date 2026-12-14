@@ -2140,7 +2140,10 @@ static bool CheckConstexprDeclStmt(Sema &SemaRef, const FunctionDecl *Dcl,
             SemaRef.DiagCompat(VD->getLocation(),
                                diag_compat::constexpr_static_var)
                 << isa<CXXConstructorDecl>(Dcl)
-                << (VD->getTLSKind() == VarDecl::TLS_Dynamic);
+                << (VD->getTLSKind() ==
+                    (SemaRef.Context.getTargetInfo().hasTLSDynamicSupport()
+                         ? VarDecl::TLS_Dynamic
+                         : VarDecl::TLS_Static));
           } else if (!SemaRef.getLangOpts().CPlusPlus23) {
             return false;
           }

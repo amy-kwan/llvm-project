@@ -1,5 +1,4 @@
 // UNSUPPORTED: target={{.*}}-apple-darwin
-// XFAIL: target={{.*}}-zos{{.*}}
 
 // RUN: rm -rf %t
 // RUN: split-file %s %t
@@ -53,7 +52,9 @@ export module NoInit;
 // to the module initializer.
 int a = 43;
 int f();
+#if __has_feature(cxx_thread_local) && !defined(__MVS__)
 thread_local int tls = f();
+#endif
 
 // NO-INIT-MODULE-LABEL: define void @_ZGIW6NoInit()
 // NO-INIT-MODULE: entry:
